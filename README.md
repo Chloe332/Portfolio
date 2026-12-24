@@ -39,8 +39,3 @@ Then open http://localhost:5173/Portfolio/.
 | `src/components/ui/` | Smaller pieces, including the robot, night scene and shader |
 | `src/styles/` | Fonts, theme and accent colors |
 | `public/` | Images, video and resume |
-
-## Credits
-
-- The night scene is adapted from "Cloud Ledge Hero" by @kedhareswer on 21st.dev.
-- The opening screen's shader is by Matthias Hurrle (@atzedent), adapted from a component by @ravikatiyar162 on 21st.dev.
