@@ -174,7 +174,7 @@ export function Experience() {
           'Customer Service'
         ],
         impact:
-          'Delivered personalized academic support at scale and building customer relations while strengthening mentorship, communication and instructional leadership skills.',
+          'Delivered personalized academic support at scale and built customer relations while strengthening mentorship, communication and instructional leadership skills.',
       },
     },
     {

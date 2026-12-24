@@ -7,7 +7,7 @@
   --ink: #1B1A17;
   --ink-soft: #57534A;
   --rule: #D9D2C3;
-  --signal: #C2410C; /* signal orange, ~4.7:1 on paper */
+  --signal: #B42318; /* red-pencil red, ~5.9:1 on paper */
 
   --font-size: 17px;
   --background: var(--paper);
@@ -235,5 +235,19 @@
     font-size: var(--text-base);
     font-weight: var(--font-weight-normal);
     line-height: 1.5;
+  }
+}
+
+/* The button fades to the accent color on hover, press or keyboard focus. */
+.fade-fill {
+  transition-duration: 350ms;
+}
+.fade-fill:active,
+.fade-fill:focus-visible {
+  background-color: var(--signal);
+}
+@media (hover: hover) {
+  .fade-fill:hover {
+    background-color: var(--signal);
   }
 }

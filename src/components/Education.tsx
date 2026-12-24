@@ -29,7 +29,7 @@ export function Education() {
           'MATH 115: Linear Algebra',
           'MATH 117 / MATH 119: Calculus 1 & 2',
           'MATH 239: Combinatorics',
-          'STAT206: Statistics',
+          'STAT 206: Statistics',
           'ECE 222: Digital Computers (Assembly)'
         ],
       },

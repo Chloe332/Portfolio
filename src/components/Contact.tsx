@@ -70,14 +70,14 @@ export function Contact() {
         >
           <button
             onClick={() => setIsModalOpen(true)}
-            className="px-6 py-3 rounded-full bg-black text-white font-medium shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all"
+            className="fade-fill px-6 py-3 rounded-full bg-black text-white font-medium shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all"
           >
             Email Me
           </button>
 
           <a
             href="https://www.linkedin.com/in/chloehallaert/"
-            className="px-6 py-3 rounded-full bg-black text-white font-medium shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all"
+            className="fade-fill px-6 py-3 rounded-full bg-black text-white font-medium shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all"
             // target="_blank"
             // rel="noopener noreferrer"
             // className="px-6 py-3 rounded-full border border-gray-300 text-gray-800 font-medium hover:border-blue-500 hover:text-blue-600 hover:-translate-y-0.5 transition-all"

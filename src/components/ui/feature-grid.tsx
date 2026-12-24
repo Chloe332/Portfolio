@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from './card';
 import { cn } from './utils';
 
@@ -26,6 +26,8 @@ export interface FeatureGridProps {
   sectionSubtitle?: React.ReactNode;
   /** Optional id for the section (e.g. for nav-bar anchor links). */
   id?: string;
+  /** If set, only this many cards show until "See more" is clicked. */
+  initialCount?: number;
   /** Optional class name to apply to the main container. */
   className?: string;
 }
@@ -39,11 +41,23 @@ export function FeatureGrid({
   sectionTitle,
   sectionSubtitle,
   id,
+  initialCount,
   className,
 }: FeatureGridProps) {
+  const [showAll, setShowAll] = useState(false);
+
   if (!features || features.length === 0) {
     return null;
   }
+
+  const limit = initialCount ?? features.length;
+  const visibleFeatures = showAll ? features : features.slice(0, limit);
+  const gridId = id ? `${id}-grid` : undefined;
+  const toggleShowAll = () => {
+    // Collapsing removes rows above the button, so bring the section back into view.
+    if (showAll && id) document.getElementById(id)?.scrollIntoView();
+    setShowAll(!showAll);
+  };
 
   return (
     <section
@@ -68,8 +82,8 @@ export function FeatureGrid({
         )}
 
         {/* Features Grid */}
-        <div className="grid gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3" role="list">
-          {features.map((feature) => (
+        <div id={gridId} className="grid gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3" role="list">
+          {visibleFeatures.map((feature) => (
             <Card
               key={feature.id}
               onClick={feature.onClick}
@@ -111,6 +125,20 @@ export function FeatureGrid({
             </Card>
           ))}
         </div>
+
+        {features.length > limit && (
+          <div className="mt-12 flex justify-center">
+            <button
+              type="button"
+              onClick={toggleShowAll}
+              aria-expanded={showAll}
+              aria-controls={gridId}
+              className="fade-fill px-6 py-3 rounded-full bg-black text-white font-medium shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all"
+            >
+              {showAll ? 'See less' : 'See more'}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

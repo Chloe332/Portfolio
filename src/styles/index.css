@@ -1,3 +1,6 @@
 @import './fonts.css';
 @import './tailwind.css';
 @import './theme.css';
+
+/* Sky blue accent. Delete this line to go back to red. */
+@import './theme-sky.css';

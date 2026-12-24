@@ -1,0 +1,20 @@
+/*
+ * Sky blue theme: cream paper and dark ink, with a sky blue accent.
+ * To go back to the red accent, delete the theme-sky.css import in index.css.
+ */
+:root {
+  --signal: #0593C6; /* sky blue. Hot pink option: #D83995 */
+}
+
+/* The About highlights set their color inline, so it has to be overridden here. */
+span[style*='linear-gradient'] {
+  --marker: color-mix(in srgb, var(--signal) 22%, transparent);
+  background-image: linear-gradient(var(--marker), var(--marker)) !important;
+}
+
+/* Work metrics: a more vivid blue and heavier weight so the numbers pop. */
+#experience ul.text-signal {
+  color: #0057FF;
+  font-weight: 500;
+  font-size: 0.85rem;
+}

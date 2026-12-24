@@ -30,7 +30,7 @@ const defaultVolunteerItems: VolunteerItem[] = [
     description:
       'Supported Smithsonian summer camps as a teaching assistant, helping manage daily programming and guide children through educational activities.',
     highlights: [
-      'Supervised 14–20 children throughout the entire day (8hours) alongside one other volunteer',
+      'Supervised 14–20 children throughout the entire day (8 hours) alongside one other volunteer',
       'Supported full-day camp operations from 8:30 am to 4:45 pm across two weeks',
       'Helped maintain a safe, engaging, and well-supported learning environment throughout the day',
     ],
@@ -82,7 +82,7 @@ const defaultVolunteerItems: VolunteerItem[] = [
 
 export default function VolunteeringSection({
   title = 'Volunteering',
-  subtitle = "ways I’ve supported my community through education, mentorship, and outreach",
+  subtitle = "Ways I’ve supported my community through education, mentorship, and outreach",
   items = defaultVolunteerItems,
 }: VolunteeringSectionProps) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -109,6 +109,7 @@ export default function VolunteeringSection({
       <FeatureGrid
         id="volunteering"
         features={features}
+        initialCount={3}
         sectionTitle={title}
         sectionSubtitle={subtitle}
       />

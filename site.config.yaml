@@ -1,0 +1,13 @@
+# Site settings. Save, then refresh the page.
+# The live site picks up changes the next time it is built and deployed.
+
+# Opening screen with the stars: on or off
+intro: off
+
+# How long it plays, in seconds
+intro_seconds: 3
+
+# Top section of the homepage:
+#   cloud-ledge       night sky painting with name in the clouds
+#   mini-ascii-robot  cream page with the robot that types CHLOE
+hero: mini-ascii-robot

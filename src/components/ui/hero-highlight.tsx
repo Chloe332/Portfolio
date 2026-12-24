@@ -18,9 +18,9 @@ export function Highlight({ children, className = '' }: HighlightProps) {
         delay: 0.15,
       }}
       style={{
-        // Signal-orange marker, matching the site's one accent color.
+        // Red-pencil marker, matching the site's one accent color.
         backgroundImage:
-          'linear-gradient(to right, rgb(194 65 12 / 0.18), rgb(194 65 12 / 0.18))',
+          'linear-gradient(to right, rgb(180 35 24 / 0.16), rgb(180 35 24 / 0.16))',
         backgroundRepeat: 'no-repeat',
         backgroundPosition: 'left center',
         display: 'inline',

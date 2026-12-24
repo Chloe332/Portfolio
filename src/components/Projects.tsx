@@ -4,11 +4,56 @@ import { ImageWithFallback } from './ImageWithFallback';
 import { useState } from 'react';
 import { projectImages } from '../imports/projectImages';
 
+const INITIAL_COUNT = 6; // the See more button appears only past this many
+
 export function Projects() {
+  const [showAll, setShowAll] = useState(false);
   const [selectedProject, setSelectedProject] = useState<number | null>(null);
   const [videoModalProject, setVideoModalProject] = useState<number | null>(null);
 
+  // Ordered by relevance to software, ML and robotics recruiters. The first few show by default.
   const projects = [
+    {
+      title: 'Doodle Guesser - In-Browser CNN',
+      description:
+        'Trained a 97k-parameter CNN that guesses your doodle live as you draw, reaching 96% top-3 accuracy and running entirely in the browser.',
+      image: projectImages.doodleGuesser,
+      tags: ['PyTorch', 'ONNX Runtime Web', 'JavaScript', 'Python', 'INT8 Quantization'],
+      github: 'https://github.com/Chloe332/doodle-guesser',
+      demo: 'https://chloe332.github.io/doodle-guesser/',
+      demoVideo: null,
+      featured: true,
+      details: {
+        overview:
+          'Draw on a canvas and a tiny convolutional neural network shows its top three guesses after every stroke. The model was trained on 30 classes from the Google Quick, Draw! dataset and runs on the device with ONNX Runtime Web, so there is no server and drawings never leave the browser.',
+        role: 'Solo developer',
+        duration: '2026',
+        keyFeatures: [
+          'Live top-3 guesses that update while you draw',
+          'Recognizes 30 doodle classes, including look-alikes such as cat, dog, lion and tiger',
+          'Runs fully client-side, with no server and no hosting cost',
+          'Shows the exact 28×28 image the model sees',
+          'Built-in latency benchmark to test on any device',
+        ],
+        technicalDetails: [
+          'Three-layer CNN in PyTorch with batch normalization and global average pooling, which keeps it to 96,990 parameters',
+          'Trained on 10,000 drawings per class with rotation, scale, shift and stroke-thickness augmentation',
+          'Exported to ONNX, with automated checks that its predictions match PyTorch',
+          'Static INT8 quantization made the model 3.5× smaller (379 KB to 108 KB) for a 0.09-point accuracy drop',
+          'Browser preprocessing in JavaScript crops, centers and downsamples strokes to match the training data',
+        ],
+        challenges: [
+          'Matching browser drawings to the dataset format, including scale, centering and line width',
+          'Separating classes that look nearly identical as doodles, such as cup and mug',
+          'Trading accuracy for size: a model with 3.9× the parameters gained only 0.8 points of top-3 accuracy',
+        ],
+        outcomes: [
+          '86.5% top-1 and 96.0% top-3 accuracy on 30,000 held-out drawings',
+          '25-point top-1 improvement over a logistic regression baseline',
+          'About 1 ms median prediction time in Chrome on an M3 MacBook',
+        ],
+      },
+    },
     {
       title: 'NuanceEdge AI Chatbot',
       description:
@@ -55,99 +100,6 @@ export function Projects() {
       },
     },
     {
-      title: 'Navi - Object Detection for Robotic Navigation',
-      description:
-        'Built a real-time object detection pipeline for autonomous robotic navigation. Developed a vision system for obstacle recognition.',
-      image: projectImages.navi1,
-      tags: ['Python', 'TensorFlow', 'ROS', 'YOLOv5', 'Pandas'],
-      github: null,
-      demo: null,
-      demoVideo: `${import.meta.env.BASE_URL}videos/navi.mp4`,
-      featured: true,
-      details: {
-        overview:
-          'A robotic semantic navigation project focused on helping robots understand their environment by detecting objects, classifying rooms, generating maps, and following navigation commands in simulation.',
-        role: 'AI Developer and Researcher',
-        duration: '2022',
-        keyFeatures: [
-          'Used ROS to simulate robot behavior in a virtual environment',
-          'Applied YOLO-based object localization and classification',
-          'Used object labels to help classify rooms',
-          'Built toward semantic navigation by combining object detection, mapping, and memory',
-          'Used TurtleBot2 sensors and simulated environment data for navigation tasks',
-          'Demonstrated navigation to a target room in a virtual environment',
-        ],
-        technicalDetails: [
-          'Worked with ROS to simulate robotic navigation before real-world deployment',
-          'Used TurtleBot2 as the robot platform in simulation',
-          'Applied image processing concepts such as grayscale conversion and image pyramids',
-          'Used YOLO for object localization and confidence-based filtering',
-          'Used machine learning-based object classification to identify detected objects',
-          'Combined object, room, and boundary information to support map-based navigation',
-        ],
-        challenges: [
-          'Helping a robot interpret both its surroundings and navigation commands semantically',
-          'Building and testing navigation workflows in simulation before physical deployment',
-          'Making room understanding and object memory useful for downstream navigation tasks',
-        ],
-        outcomes: [
-          'Contributed to a robotic semantic navigation project in simulation',
-          'Helped build a system capable of detecting objects, labeling rooms, and remembering environment layout',
-          'Demonstrated virtual navigation to a requested destination using stored map information',
-        ],
-      },
-    },
-    {
-      title: 'NASA Human Exploration Rover Challenge',
-      description:
-        'Develop a human-powered rover under tight fabrication constraints for NASA Human Exploration Rover Challenge',
-      image: projectImages.nasaShort,
-      tags: ['Systems Design', 'Mechanical Engineering', 'Safety Analysis', 'Prototyping', 'Teamwork'],
-      github: null,
-      demo: null,
-      demoVideo: null,
-      featured: true,
-
-      details: {
-        overview:
-          'Designed a competition rover for the 2022 NASA Human Exploration Rover Challenge. The team had no machine shop and limited manufacturing capability, the design prioritized simplicity, flexibility, off-the-shelf components, and ease of repair while still addressing performance, safety, and mission-task requirements.',
-        role: 'Team Lead (team of 8)',
-        duration: '2022',
-        keyFeatures: [
-          'Designed a 2-wheel, rear-wheel-drive rover with a side-by-side crew layout and belt-drive drivetrain',
-          'Prioritized simple, replaceable, off-the-shelf components to support manufacturability and rapid repairs',
-          'Developed a detachable steering assembly to support competition readiness and transport requirements',
-          'Designed mission-task components including a solar-circuit deployment panel and a liquid sample retrieval tool',
-          'Built around competition constraints such as clearance, assembly requirements, and dimensional limits',
-          'Integrated safety planning and risk mitigation directly into the design process',
-        ],
-
-        technicalDetails: [
-          'Used a pine wood chassis with steel bracings and steel mounting rails to balance simplicity, flexibility, and structural support',
-          'Designed a shared-axle drivetrain so both drivers could synchronize power input, with pulley sizing used to adjust mechanical advantage',
-          'Adapted the steering system from bicycle front-end components and steering linkage',
-          'Designed lightweight wheels using plywood, insulation foam, bicycle hub components, and grip-tape tread for traction',
-          'Planned task hardware for solar-circuit deployment and sample retrieval while minimizing contamination risk',
-          'Used prototype-informed performance reasoning, regular requirement checks, and post-test inspections throughout the build plan',
-        ],
-
-        challenges: [
-          'Designing under limited manufacturing capability and without access to a machine shop',
-          'Balancing strength, weight, maneuverability, simplicity, and ease of repair across the full rover system',
-          'Accounting for drivetrain belt slip, rearward center of mass, and lack of suspension in performance planning',
-          'Meeting competition requirements while designing for real assembly, testing, and mission-task execution',
-          'Identifying likely failure modes early and building mitigation plans into the design',
-        ],
-
-        outcomes: [
-          'Produced a complete rover design spanning vehicle systems, mission-task hardware, safety analysis, and project planning',
-          'Built a design centered on simplicity, flexibility, and maintainability under real fabrication constraints',
-          'Developed a requirements-aware engineering workflow with regular validation checks after testing',
-          'Presented a formal engineering design review for a NASA competition project and earning commendation for high-caliber engineering analysis and design maturity',
-        ],
-      },
-    },
-    {
       title: 'Little Post - Postcard Maker',
       description:
         'Built a web app for designing postcards with stickers, photos and doodles, then sharing them by link with an animated envelope reveal.',
@@ -156,7 +108,7 @@ export function Projects() {
       github: 'https://github.com/Chloe332/little_post',
       demo: 'https://chloe332.github.io/little_post/',
       demoVideo: null,
-      featured: false,
+      featured: true,
       details: {
         overview:
           'A small online stationery shop: make a postcard, decorate it with original stickers, photos, doodles and words, write a note on the back, and send a friend a link. No accounts are needed for senders or recipients, and shared links work on any device.',
@@ -187,53 +139,6 @@ export function Projects() {
         outcomes: [
           'Launched a working, publicly hosted postcard maker',
           'Shared postcards open on any device, even after the sender closes their browser',
-        ],
-      },
-    },
-    {
-      title: "Published Educational Children's Books",
-      description:
-        'Wrote and graphically illustrated two internationally published educational children’s books focused on vocabulary building.',
-      image: projectImages.books,
-      tags: ['Writing', 'Illustration', 'Education', 'Publishing'],
-      github: null,
-      demo: null,
-      demoVideo: null,
-      customLinks: [
-        {
-          label: 'Book 1',
-          href: 'https://www.amazon.com/ABC-Animals-French-Educational-Bilingual/dp/B0CMHDSWN2',
-        },
-        {
-          label: 'Book 2',
-          href: 'https://www.amazon.com/Early-Scholars-Learning-My-First/dp/B0CM1P8GP3',
-        },
-      ],
-      featured: false,
-      details: {
-        overview:
-          "Two bilingual educational children's books designed to help young learners build vocabulary through engaging illustrations and simple, memorable text.",
-        role: 'Author & Illustrator',
-        duration: '2020-2024',
-        teamSize: 'Individual (with publishing support)',
-        keyFeatures: [
-          'Bilingual content in French and English',
-          'Graphically designed illustrations',
-          'Age-appropriate vocabulary (ages 2-6)',
-          'Interactive learning exercises',
-          'Available in print and digital formats',
-          'International distribution',
-        ],
-        technicalDetails: [
-          'Color theory applied for visual appeal to young children',
-          'Educational content made to be engaged and fun',
-          'eBook formats for Kindle and other platforms and print ready format',
-        ],
-        outcomes: [
-          'Published and distributed internationally on Amazon',
-          // 'Used in bilingual homeschool curricula',
-          'Developed valuable skills in creative project management',
-          'Further explored passion for making education accessible',
         ],
       },
     },
@@ -297,7 +202,154 @@ export function Projects() {
         ],
       },
     },
+    {
+      title: 'Navi - Object Detection for Robotic Navigation',
+      description:
+        'Built a real-time object detection pipeline for autonomous robotic navigation. Developed a vision system for obstacle recognition.',
+      image: projectImages.navi1,
+      tags: ['Python', 'TensorFlow', 'ROS', 'YOLOv5', 'Pandas'],
+      github: null,
+      demo: null,
+      demoVideo: `${import.meta.env.BASE_URL}videos/navi.mp4`,
+      featured: false,
+      details: {
+        overview:
+          'A robotic semantic navigation project focused on helping robots understand their environment by detecting objects, classifying rooms, generating maps, and following navigation commands in simulation.',
+        role: 'AI Developer and Researcher',
+        duration: '2022',
+        keyFeatures: [
+          'Used ROS to simulate robot behavior in a virtual environment',
+          'Applied YOLO-based object localization and classification',
+          'Used object labels to help classify rooms',
+          'Built toward semantic navigation by combining object detection, mapping, and memory',
+          'Used TurtleBot2 sensors and simulated environment data for navigation tasks',
+          'Demonstrated navigation to a target room in a virtual environment',
+        ],
+        technicalDetails: [
+          'Worked with ROS to simulate robotic navigation before real-world deployment',
+          'Used TurtleBot2 as the robot platform in simulation',
+          'Applied image processing concepts such as grayscale conversion and image pyramids',
+          'Used YOLO for object localization and confidence-based filtering',
+          'Used machine learning-based object classification to identify detected objects',
+          'Combined object, room, and boundary information to support map-based navigation',
+        ],
+        challenges: [
+          'Helping a robot interpret both its surroundings and navigation commands semantically',
+          'Building and testing navigation workflows in simulation before physical deployment',
+          'Making room understanding and object memory useful for downstream navigation tasks',
+        ],
+        outcomes: [
+          'Contributed to a robotic semantic navigation project in simulation',
+          'Helped build a system capable of detecting objects, labeling rooms, and remembering environment layout',
+          'Demonstrated virtual navigation to a requested destination using stored map information',
+        ],
+      },
+    },
+    {
+      title: 'NASA Human Exploration Rover Challenge',
+      description:
+        'Designed a human-powered rover under tight fabrication constraints for the NASA Human Exploration Rover Challenge',
+      image: projectImages.nasaShort,
+      tags: ['Systems Design', 'Mechanical Engineering', 'Safety Analysis', 'Prototyping', 'Teamwork'],
+      github: null,
+      demo: null,
+      demoVideo: null,
+      featured: false,
+
+      details: {
+        overview:
+          'Designed a competition rover for the 2022 NASA Human Exploration Rover Challenge. The team had no machine shop and limited manufacturing capability, the design prioritized simplicity, flexibility, off-the-shelf components, and ease of repair while still addressing performance, safety, and mission-task requirements.',
+        role: 'Team Lead (team of 8)',
+        duration: '2022',
+        keyFeatures: [
+          'Designed a 2-wheel, rear-wheel-drive rover with a side-by-side crew layout and belt-drive drivetrain',
+          'Prioritized simple, replaceable, off-the-shelf components to support manufacturability and rapid repairs',
+          'Developed a detachable steering assembly to support competition readiness and transport requirements',
+          'Designed mission-task components including a solar-circuit deployment panel and a liquid sample retrieval tool',
+          'Built around competition constraints such as clearance, assembly requirements, and dimensional limits',
+          'Integrated safety planning and risk mitigation directly into the design process',
+        ],
+
+        technicalDetails: [
+          'Used a pine wood chassis with steel bracings and steel mounting rails to balance simplicity, flexibility, and structural support',
+          'Designed a shared-axle drivetrain so both drivers could synchronize power input, with pulley sizing used to adjust mechanical advantage',
+          'Adapted the steering system from bicycle front-end components and steering linkage',
+          'Designed lightweight wheels using plywood, insulation foam, bicycle hub components, and grip-tape tread for traction',
+          'Planned task hardware for solar-circuit deployment and sample retrieval while minimizing contamination risk',
+          'Used prototype-informed performance reasoning, regular requirement checks, and post-test inspections throughout the build plan',
+        ],
+
+        challenges: [
+          'Designing under limited manufacturing capability and without access to a machine shop',
+          'Balancing strength, weight, maneuverability, simplicity, and ease of repair across the full rover system',
+          'Accounting for drivetrain belt slip, rearward center of mass, and lack of suspension in performance planning',
+          'Meeting competition requirements while designing for real assembly, testing, and mission-task execution',
+          'Identifying likely failure modes early and building mitigation plans into the design',
+        ],
+
+        outcomes: [
+          'Produced a complete rover design spanning vehicle systems, mission-task hardware, safety analysis, and project planning',
+          'Built a design centered on simplicity, flexibility, and maintainability under real fabrication constraints',
+          'Developed a requirements-aware engineering workflow with regular validation checks after testing',
+          'Presented a formal engineering design review for a NASA competition project, earning commendation for high-caliber engineering analysis and design maturity',
+        ],
+      },
+    },
+    {
+      title: "Published Educational Children's Books",
+      description:
+        'Wrote and graphically illustrated two internationally published educational children’s books focused on vocabulary building.',
+      image: projectImages.books,
+      tags: ['Writing', 'Illustration', 'Education', 'Publishing'],
+      github: null,
+      demo: null,
+      demoVideo: null,
+      customLinks: [
+        {
+          label: 'Book 1',
+          href: 'https://www.amazon.com/ABC-Animals-French-Educational-Bilingual/dp/B0CMHDSWN2',
+        },
+        {
+          label: 'Book 2',
+          href: 'https://www.amazon.com/Early-Scholars-Learning-My-First/dp/B0CM1P8GP3',
+        },
+      ],
+      featured: false,
+      details: {
+        overview:
+          "Two bilingual educational children's books designed to help young learners build vocabulary through engaging illustrations and simple, memorable text.",
+        role: 'Author & Illustrator',
+        duration: '2020-2024',
+        teamSize: 'Individual (with publishing support)',
+        keyFeatures: [
+          'Bilingual content in French and English',
+          'Graphically designed illustrations',
+          'Age-appropriate vocabulary (ages 2-6)',
+          'Interactive learning exercises',
+          'Available in print and digital formats',
+          'International distribution',
+        ],
+        technicalDetails: [
+          'Color theory applied for visual appeal to young children',
+          'Educational content made to be engaging and fun',
+          'eBook formats for Kindle and other platforms and print ready format',
+        ],
+        outcomes: [
+          'Published and distributed internationally on Amazon',
+          // 'Used in bilingual homeschool curricula',
+          'Developed valuable skills in creative project management',
+          'Further explored passion for making education accessible',
+        ],
+      },
+    },
   ];
+
+  const visibleProjects = showAll ? projects : projects.slice(0, INITIAL_COUNT);
+  const toggleShowAll = () => {
+    // Collapsing removes rows above the button, so bring the section back into view.
+    if (showAll) document.getElementById('projects')?.scrollIntoView();
+    setShowAll(!showAll);
+  };
 
   const openProject = (index: number) => setSelectedProject(index);
   const closeProject = () => {
@@ -323,14 +375,14 @@ export function Projects() {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project, index) => (
+        <div id="project-grid" className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {visibleProjects.map((project, index) => (
             <motion.div
               key={project.title}
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
+              transition={{ duration: 0.6, delay: (index % 3) * 0.1 }}
               whileHover={{ y: -10 }}
               className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow group relative cursor-pointer focus:outline-none focus:ring-4 focus:ring-blue-200"
               onClick={() => openProject(index)}
@@ -461,6 +513,20 @@ export function Projects() {
             </motion.div>
           ))}
         </div>
+
+        {projects.length > INITIAL_COUNT && (
+          <div className="mt-12 flex justify-center">
+            <button
+              type="button"
+              onClick={toggleShowAll}
+              aria-expanded={showAll}
+              aria-controls="project-grid"
+              className="fade-fill px-6 py-3 rounded-full bg-black text-white font-medium shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all"
+            >
+              {showAll ? 'See less' : 'See more'}
+            </button>
+          </div>
+        )}
 
         <AnimatePresence>
           {selectedProject !== null && (

@@ -141,7 +141,7 @@ const CHEER_FRAMES: Pose[] = ['cheerUp', 'cheerIn', 'cheerUp', 'cheerIn', 'cheer
 const CHEER_STEP_MS = 230;
 const CONFETTI_CHARS = ['*', '+', 'x', 'o', '~', '•', '◆', '"'];
 // Bright, party-style colors (deep enough to show up on the paper background).
-const CONFETTI_COLORS = ['#E8590C', '#F2B705', '#2F9E44', '#1C7ED6', '#7048E8', '#D6336C', '#0CA678', '#C2410C'];
+const CONFETTI_COLORS = ['#E8590C', '#F2B705', '#2F9E44', '#1C7ED6', '#7048E8', '#D6336C', '#0CA678', '#B42318'];
 
 const buttonClass =
   'font-mono text-xs uppercase tracking-[0.08em] font-normal leading-normal px-3 py-1.5 rounded-[2px] border border-rule bg-paper text-ink-soft hover:text-signal hover:border-signal transition-colors';
